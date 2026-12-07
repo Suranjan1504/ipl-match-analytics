@@ -6,7 +6,7 @@ An end-to-end IPL analytics project using **Python, Pandas, MySQL, machine learn
 **Coverage:** IPL 2008–2024  
 **Tools:** Python · Pandas · MySQL 8 · scikit-learn · Power BI
 
-> **Repository status:** Python and SQL source code, setup files and documentation are committed. The original ZIP also contains the PBIX report, data files, charts and serialized model; those binary/data assets still need to be added from the local project folder before this repository represents the complete project release.
+> **Repository status:** The repository includes the Python and SQL source code, setup files, documentation, raw and processed CSV datasets, serialized model, Power BI report and generated model-evaluation charts. The local `.venv` folder is intentionally excluded; recreate it using `requirements.txt`.
 
 ## Project at a glance
 
@@ -38,7 +38,7 @@ The intended five-page Power BI report is:
 4. **Player Impact** — player contribution and impact comparisons.
 5. **Match Replay** — ball-by-ball win-probability movement and key match swings.
 
-The project ZIP includes the Power BI report as `Final_Project.pbix`. For the repository release, place the final formatted report at `powerbi/IPL_Analytics.pbix`. Export and add the five final page screenshots under `docs/` after checking the report in Power BI Desktop. Generated model-analysis charts are separate from report-page screenshots.
+The final Power BI report is committed at `powerbi/IPL_Analytics.pbix`. Generated model-analysis charts are included under `docs/` and `reports/`. The five dashboard page screenshots are optional supporting visuals and have not been added.
 
 ## Technical workflow
 
@@ -115,10 +115,12 @@ ipl-match-analytics/
 ├── scripts/             # Python cleaning, loading, player impact and win-probability code
 ├── sql/                 # MySQL schema, match/player analysis and Power BI views
 ├── docs/                # Instructions for final Power BI page screenshots
-├── data/                # Add raw and processed CSV assets from the project ZIP
-├── models/              # Add the serialized model artifact from the project ZIP
-├── powerbi/             # Add final report as IPL_Analytics.pbix
-├── reports/             # Add generated model evaluation charts
+├── data/
+│   ├── raw/             # Original match and delivery CSVs
+│   └── processed/       # Cleaned datasets and model metrics
+├── models/              # Serialized win-probability model
+├── powerbi/             # IPL_Analytics.pbix
+├── reports/             # Generated model evaluation charts
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
@@ -153,7 +155,7 @@ Run the schema against the new database:
 mysql -u <your_mysql_user> -p ipl < sql/01_schema_mysql.sql
 ```
 
-The input files expected by the cleaning script are `data/raw/matches.csv` and `data/raw/deliveries.csv`. Obtain them from the dataset linked below and place them in that folder. The cleaning script writes outputs under `data/processed/`.
+The raw input files are included at `data/raw/matches.csv` and `data/raw/deliveries.csv`. The cleaning script writes its outputs under `data/processed/`.
 
 Copy `.env.example` to `.env` and configure your own local MySQL connection in `IPL_DB_URL`. Never commit the real `.env` file.
 
