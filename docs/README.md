@@ -1,6 +1,8 @@
-# Dashboard screenshots
+# Power BI dashboard screenshots
 
-Export the five formatted Power BI report pages from Power BI Desktop and save them here:
+The uploaded project ZIP contained the `.pbix` report but did not contain final exported screenshots of all five formatted report pages.
+
+After opening `powerbi/IPL_Analytics.pbix` in Power BI Desktop, export each report page as a PNG and place the screenshots here using these filenames:
 
 - `page1_overview.png`
 - `season_story.png`
@@ -8,4 +10,4 @@ Export the five formatted Power BI report pages from Power BI Desktop and save t
 - `player_impact.png`
 - `match_replay.png`
 
-The charts in `reports/` are model-analysis outputs, not screenshots of the Power BI report pages.
+The model charts in `reports/` are generated analysis outputs and are not substitutes for screenshots of the Power BI pages.

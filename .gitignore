@@ -1,27 +1,30 @@
 # Python
 __pycache__/
 *.py[cod]
+*.pyo
+*.pyd
+.Python
 .venv/
 venv/
 env/
 
-# Secrets
+# Secrets and local configuration
 .env
 .env.*
 !.env.example
 
-# Editors / OS
+# Editors / operating systems
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
 
-# Logs / temporary
+# Logs and temporary output
 *.log
 *.tmp
 *.bak
 
-# Power BI temporary files
+# Power BI lock/temp files
 *.pbix.lock
 ~$*.pbix
 

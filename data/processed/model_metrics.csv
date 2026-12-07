@@ -1,0 +1,4 @@
+model,log_loss,brier,roc_auc,accuracy
+Logistic Regression,0.4319,0.1413,0.8819,0.7952
+Gradient Boosting,0.4443,0.1441,0.8792,0.7906
+Baseline (required run rate only),0.497,0.1619,0.8438,0.7642

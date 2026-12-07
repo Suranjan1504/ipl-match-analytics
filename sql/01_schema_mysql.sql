@@ -1,6 +1,6 @@
 -- =============================================================
 -- IPL Analytics | 01_schema.sql  (MySQL 8.0+)
--- Builds the tables.
+-- Builds the tables. Run once; load_to_sql.py runs it for you.
 -- =============================================================
 DROP TABLE IF EXISTS deliveries;
 DROP TABLE IF EXISTS matches;
@@ -19,7 +19,7 @@ CREATE TABLE matches (
     toss_decision    VARCHAR(10)  NOT NULL,
     winner           VARCHAR(60),
     result           VARCHAR(20)  NOT NULL,
-    result_margin    DECIMAL(8,2),
+    result_margin    DECIMAL(8,2),   -- bare NUMERIC in MySQL means DECIMAL(10,0) and would drop decimals
     target_runs      DECIMAL(8,2),
     target_overs     DECIMAL(8,2),
     super_over       CHAR(1),
@@ -40,7 +40,7 @@ CREATE TABLE deliveries (
     inning           SMALLINT NOT NULL,
     batting_team     VARCHAR(60) NOT NULL,
     bowling_team     VARCHAR(60) NOT NULL,
-    over_no          SMALLINT NOT NULL,
+    over_no          SMALLINT NOT NULL,   -- "over" is a reserved word in SQL
     ball             SMALLINT NOT NULL,
     batter           VARCHAR(60) NOT NULL,
     bowler           VARCHAR(60) NOT NULL,
@@ -68,6 +68,7 @@ CREATE TABLE deliveries (
     FOREIGN KEY (match_id) REFERENCES matches(match_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+-- Indexes on the columns we filter / join on most
 CREATE INDEX idx_del_match  ON deliveries(match_id);
 CREATE INDEX idx_del_batter ON deliveries(batter);
 CREATE INDEX idx_del_bowler ON deliveries(bowler);
